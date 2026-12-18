@@ -63,7 +63,7 @@ Running the app depends on the framework you pick in Phase 1 (see `requirements.
 
 Tick these off as each phase's "done when" check passes, and commit at the end of every phase.
 
-- [ ] **Phase 1: Setup**: `/api/health` returns `{"status": "ok"}` from another device on the LAN
+- [✓] **Phase 1: Setup**: `/api/health` returns `{"status": "ok"}` from another device on the LAN
 - [ ] **Phase 2: System stats**: `/api/system` returns sensible numbers, and the network rate moves during a big download
 - [ ] **Phase 3: Service checks**: stopping a service flips it to down on the next request, without the request hanging
 - [ ] **Phase 4: Weather**: two calls to `/api/weather` in a row make only one request to Open-Meteo
