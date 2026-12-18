@@ -1,5 +1,40 @@
 # collectors/system.py: Phase 2
-#
+import psutil
+
+
+def collect_system():
+    # uptime
+    boot_time = psutil.boot_time()
+    now = psutil.time.time()
+    uptime_secs = now - boot_time
+    # fix this later
+    # uptime_str = format_uptime(uptime_secs)
+
+    # cpu
+    cpu_percent = psutil.cpu_percent(interval=1)
+    load_avg = psutil.getloadavg()
+    cpu_count = psutil.cpu_count()
+
+    # memory
+    virtual_mem = psutil.virtual_memory()
+    swap_mem = psutil.swap_memory()
+
+    # disks
+    disk_partitions = psutil.disk_partitions()
+
+    # temperature
+    # temps = psutil.sensors_temperatures()
+
+    return {
+        "uptime": uptime_secs,
+        "boot_time": boot_time,
+        "now": now,
+        "cpu": {"percent": cpu_percent, "load_avg": load_avg, "count": cpu_count},
+        "memory": {"virtual": virtual_mem, "swap": swap_mem},
+        "disks": disk_partitions,
+    }
+
+
 # TODO
 #   function collect_system():
 #       uptime      = now - psutil boot time, formatted as days / hours / minutes
