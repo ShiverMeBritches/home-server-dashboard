@@ -71,7 +71,7 @@ def collect_system():
             "total": format_bytes(virtual_mem.total),
             "percent": virtual_mem.percent,
         },
-        "temp": temps,
+        "temp": temps.get("coretemp", [None])[0] if temps else None,
         "disks": {
             "usage": disk_usages,
             "partitions": [p.mountpoint for p in disk_partitions],
