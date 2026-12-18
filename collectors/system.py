@@ -30,7 +30,7 @@ def collect_system():
     now = psutil.time.time()
     uptime_secs = now - boot_time
     # fix this later
-    uptime_str = format_uptime(uptime_secs)
+    uptime_str = format_uptime(int(uptime_secs))
 
     # cpu
     cpu_percent = psutil.cpu_percent(interval=1)
