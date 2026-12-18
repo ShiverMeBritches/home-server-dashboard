@@ -1,3 +1,18 @@
+import yaml
+from fastapi import FastAPI
+
+with open("config.yaml", "r", encoding="utf-8") as f:
+    config = yaml.safe_load(f)
+app = FastAPI()
+
+
+@app.get("/api/health")
+async def health_check():
+    return {"status": "ok"}
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host=config["server"]["host"], port=config["server"]["port"])
 # app.py: the web app (Phase 1, then grows each phase)
 #
 # TODO Phase 1
