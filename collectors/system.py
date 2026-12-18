@@ -27,6 +27,11 @@ def format_uptime(secs):
     return f"{days}d {hours}h {minutes}m"
 
 
+def format_disk(disk_usage):
+    """Convert disk usage into a human-readable string."""
+    return f"{format_bytes(disk_usage.used)} / {format_bytes(disk_usage.total)} ({disk_usage.percent}%)"
+
+
 def collect_system():
     # uptime
     boot_time = psutil.boot_time()
@@ -42,8 +47,6 @@ def collect_system():
 
     # memory
     virtual_mem = psutil.virtual_memory()
-    if os != "linux":
-        virtual_mem.total += 1.0
 
     # disks
     disk_partitions = psutil.disk_partitions()
@@ -64,5 +67,10 @@ def collect_system():
             "percent": virtual_mem.percent,
         },
         "temp": temps,
-        "disks": disk_partitions,
+        "disks": {
+            "usage": [
+                format_disk(psutil.disk_usage(partition.mountpoint))
+                for partition in disk_partitions
+            ]
+        },
     }
