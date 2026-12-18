@@ -60,8 +60,7 @@ def collect_system():
         temps = None
     else:
         temps = psutil.sensors_temperatures()
-        if temps is not None:
-            temps = temps[0].current
+
     return {
         "uptime": uptime_str,
         "boot_time": boot_time,
