@@ -56,10 +56,19 @@ def collect_system():
     ]
 
     # temperature
-    if os != "linux":
-        temps = None
-    else:
-        temps = psutil.sensors_temperatures()
+    # Start with None: if we never find the sensor, that's what we return.
+    cpu_temp = None
+    if os == "linux":
+        # sensors_temperatures() returns a dict of lists, e.g.
+        #   {"acpitz": [...], "coretemp": [Package id 0, Core 0, Core 1, ...]}
+        all_temps = psutil.sensors_temperatures()
+        # Step 1: get the list for the "coretemp" chip ([] if it doesn't exist)
+        coretemp_readings = all_temps.get("coretemp", [])
+        # Step 2: find the reading for the whole CPU package
+        for reading in coretemp_readings:
+            if reading.label == "Package id 0":
+                cpu_temp = reading.current
+                break  # found it, stop looking
 
     return {
         "uptime": uptime_str,
@@ -70,7 +79,7 @@ def collect_system():
             "total": format_bytes(virtual_mem.total),
             "percent": virtual_mem.percent,
         },
-        "temp": temps.get("coretemp", [None])[0] if temps else None,
+        "cpu_temp": cpu_temp,
         "disks": {
             "usage": disk_usages,
             "partitions": [p.mountpoint for p in disk_partitions],
