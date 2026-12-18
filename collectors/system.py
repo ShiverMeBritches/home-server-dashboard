@@ -27,11 +27,6 @@ def format_uptime(secs):
     return f"{days}d {hours}h {minutes}m"
 
 
-def format_disk(disk_usage):
-    """Convert disk usage into a human-readable string."""
-    return f"{format_bytes(disk_usage.used)} / {format_bytes(disk_usage.total)} ({disk_usage.percent}%)"
-
-
 def collect_system():
     # uptime
     boot_time = psutil.boot_time()
@@ -49,11 +44,18 @@ def collect_system():
     virtual_mem = psutil.virtual_memory()
 
     # disks
-    disk_partitions = psutil.disk_partitions()
-    disk_usages = [
-        format_disk(psutil.disk_usage(partition.mountpoint))
-        for partition in disk_partitions
-    ]
+    # One dict per disk, so each disk's info stays together.
+    disks = []
+    for partition in psutil.disk_partitions():
+        usage = psutil.disk_usage(partition.mountpoint)
+        disks.append(
+            {
+                "mount": partition.mountpoint,
+                "used": format_bytes(usage.used),
+                "total": format_bytes(usage.total),
+                "percent": usage.percent,  # keep as a number for the frontend
+            }
+        )
 
     # temperature
     # Start with None: if we never find the sensor, that's what we return.
@@ -80,8 +82,5 @@ def collect_system():
             "percent": virtual_mem.percent,
         },
         "cpu_temp": cpu_temp,
-        "disks": {
-            "usage": disk_usages,
-            "partitions": [p.mountpoint for p in disk_partitions],
-        },
+        "disks": disks,
     }
