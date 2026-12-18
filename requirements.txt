@@ -1,0 +1,19 @@
+# Pick ONE web framework in Phase 1 and delete the other block.
+
+# Option A: FastAPI (async built in, automatic docs at /docs)
+fastapi
+uvicorn[standard]
+
+# Option B: Flask (gentlest start; use threads for Phase 3)
+# flask
+
+# Shared
+psutil      # Phase 2: system stats
+httpx       # Phase 3 and 4: HTTP checks and the weather API (or: requests)
+pyyaml      # Phase 1: read config.yaml
+jinja2      # Phase 5: render the page
+
+# Dev
+pytest
+
+# Once things work, pin versions with: pip freeze > requirements.txt

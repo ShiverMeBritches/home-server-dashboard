@@ -1,0 +1,7 @@
+/* static/style.css: Phase 5
+ *
+ * TODO
+ *   card grid: display grid; grid-template-columns repeat(auto-fit, minmax(280px, 1fr))
+ *   status pills: green up, red down
+ *   dark mode: @media (prefers-color-scheme: dark)
+ */

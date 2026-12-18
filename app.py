@@ -1,0 +1,20 @@
+# app.py: the web app (Phase 1, then grows each phase)
+#
+# TODO Phase 1
+#   load settings from config.yaml
+#   create the app (FastAPI or Flask)
+#   route GET /api/health -> {"status": "ok"}
+#   run on settings.server.host : settings.server.port
+#
+# TODO Phase 2
+#   route GET /api/system   -> return collect_system()
+#
+# TODO Phase 3
+#   route GET /api/services -> return check_all(settings.services)
+#
+# TODO Phase 4
+#   route GET /api/weather  -> return get_weather(settings.weather)
+#
+# TODO Phase 5
+#   route GET /             -> render templates/index.html
+#   serve /static           -> static/ folder
