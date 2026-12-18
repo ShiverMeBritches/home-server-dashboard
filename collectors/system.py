@@ -26,7 +26,7 @@ def format_uptime(secs):
 
 def collect_system():
     # uptime
-    boot_time = format_uptime(psutil.boot_time())
+    boot_time = psutil.boot_time()
     now = psutil.time.time()
     uptime_secs = now - boot_time
     # fix this later
