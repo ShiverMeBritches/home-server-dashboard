@@ -50,6 +50,10 @@ def collect_system():
 
     # disks
     disk_partitions = psutil.disk_partitions()
+    disk_usages = [
+        format_disk(psutil.disk_usage(partition.mountpoint))
+        for partition in disk_partitions
+    ]
 
     # temperature
     if os != "linux":
@@ -68,9 +72,7 @@ def collect_system():
         },
         "temp": temps,
         "disks": {
-            "usage": [
-                format_disk(psutil.disk_usage(partition.mountpoint))
-                for partition in disk_partitions
-            ]
+            "usage": disk_usages,
+            "partitions": [p.mountpoint for p in disk_partitions],
         },
     }

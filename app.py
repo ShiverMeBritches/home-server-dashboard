@@ -3,7 +3,6 @@ from fastapi import FastAPI
 
 from collectors.system import collect_system
 
-
 with open("config.yaml", "r", encoding="utf-8") as f:
     config = yaml.safe_load(f)
 app = FastAPI()
@@ -37,7 +36,7 @@ if __name__ == "__main__":
 # TODO Phase 3
 #   route GET /api/services -> return check_all(settings.services)
 #
-# TODO Phase 4
+# TODO Phase 4 
 #   route GET /api/weather  -> return get_weather(settings.weather)
 #
 # TODO Phase 5
