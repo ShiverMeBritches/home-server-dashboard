@@ -14,7 +14,7 @@ async def health_check():
 
 
 @app.get("/api/system")
-async def get_system_info():
+def get_system_info():
     return collect_system()
 
 
@@ -23,15 +23,6 @@ if __name__ == "__main__":
 
     uvicorn.run(app, host=config["server"]["host"], port=config["server"]["port"])
 
-#
-# TODO Phase 1
-#   load settings from config.yaml
-#   create the app (FastAPI or Flask)
-#   route GET /api/health -> {"status": "ok"}
-#   run on settings.server.host : settings.server.port
-#
-# TODO Phase 2
-#   route GET /api/system   -> return collect_system()
 #
 # TODO Phase 3
 #   route GET /api/services -> return check_all(settings.services)

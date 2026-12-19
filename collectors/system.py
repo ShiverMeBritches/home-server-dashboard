@@ -1,5 +1,6 @@
 # collectors/system.py: Phase 2
 import platform
+import time
 
 import psutil
 
@@ -11,15 +12,15 @@ _last_net = None  # for calculating data rate
 def format_bytes(n):
     """Convert a number of bytes into a human-readable string."""
     if n < 1024:
-        return f"{n} B"
+        return f"{n:.4f} B"
     elif n < 1024**2:
-        return f"{n / 1024:.1f} KB"
+        return f"{n / 1024:.2f} KB"
     elif n < 1024**3:
-        return f"{n / 1024**2:.1f} MB"
+        return f"{n / 1024**2:.2f} MB"
     elif n < 1024**4:
-        return f"{n / 1024**3:.1f} GB"
+        return f"{n / 1024**3:.2f} GB"
     else:
-        return f"{n / 1024**4:.1f} TB"
+        return f"{n / 1024**4:.2f} TB"
 
 
 def format_uptime(secs):
@@ -33,7 +34,7 @@ def format_uptime(secs):
 def collect_system():
     # uptime
     boot_time = psutil.boot_time()
-    now = psutil.time.time()
+    now = time.time()
     uptime_secs = now - boot_time
     uptime_str = format_uptime(int(uptime_secs))
 
@@ -47,13 +48,21 @@ def collect_system():
     global _last_net
     current_net = psutil.net_io_counters()
     if _last_net is None:
-        data_rate = {"bytes_sent": 0, "bytes_recv": 0}
+        # First request: nothing to compare to yet, so "don't know"
+        data_rate = {"sent_per_sec": None, "recv_per_sec": None}
     else:
+        # Unpack the (counters, time) pair we saved last time
+        last_counters, last_time = _last_net
+        seconds_passed = now - last_time
+        # speed = distance / time
+        sent_rate = (current_net.bytes_sent - last_counters.bytes_sent) / seconds_passed
+        recv_rate = (current_net.bytes_recv - last_counters.bytes_recv) / seconds_passed
         data_rate = {
-            "bytes_sent": current_net.bytes_sent - _last_net.bytes_sent,
-            "bytes_recv": current_net.bytes_recv - _last_net.bytes_recv,
+            "sent_per_sec": format_bytes(sent_rate) + "/s",
+            "recv_per_sec": format_bytes(recv_rate) + "/s",
         }
-    _last_net = current_net
+    # Save this reading (and when we took it) for next time
+    _last_net = (current_net, now)
 
     # memory
     virtual_mem = psutil.virtual_memory()
@@ -98,5 +107,5 @@ def collect_system():
         },
         "cpu_temp": cpu_temp,
         "disks": disks,
-        "data": data_rate,
+        "network": data_rate,
     }
