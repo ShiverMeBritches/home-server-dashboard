@@ -1,8 +1,11 @@
 # collectors/system.py: Phase 2
-import psutil
 import platform
 
+import psutil
+
 os = platform.system().lower()
+
+_last_net = None # for calculating data rate
 
 
 def format_bytes(n):
@@ -32,13 +35,23 @@ def collect_system():
     boot_time = psutil.boot_time()
     now = psutil.time.time()
     uptime_secs = now - boot_time
-    # fix this later
     uptime_str = format_uptime(int(uptime_secs))
 
     # cpu
     cpu_percent = psutil.cpu_percent(interval=1)
     load_avg = psutil.getloadavg()
     cpu_count = psutil.cpu_count()
+
+    # data rate
+    current_net = psutil.net_io_counters()
+    if _last_net is None:
+        data_rate = {"bytes_sent": 0, "bytes_recv": 0}
+    else:
+        data_rate = {
+            "bytes_sent": current_net.bytes_sent - _last_net.bytes_sent,
+            "bytes_recv": current_net.bytes_recv - _last_net.bytes_recv
+        }
+    _last_net = current_net
 
     # memory
     virtual_mem = psutil.virtual_memory()
@@ -83,4 +96,5 @@ def collect_system():
         },
         "cpu_temp": cpu_temp,
         "disks": disks,
+        "data": data_rate,
     }

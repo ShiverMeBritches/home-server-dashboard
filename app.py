@@ -22,7 +22,7 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(app, host=config["server"]["host"], port=config["server"]["port"])
-# app.py: the web app (Phase 1, then grows each phase)
+
 #
 # TODO Phase 1
 #   load settings from config.yaml
@@ -36,7 +36,7 @@ if __name__ == "__main__":
 # TODO Phase 3
 #   route GET /api/services -> return check_all(settings.services)
 #
-# TODO Phase 4  
+# TODO Phase 4
 #   route GET /api/weather  -> return get_weather(settings.weather)
 #
 # TODO Phase 5
