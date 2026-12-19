@@ -1,5 +1,44 @@
-# collectors/services.py: Phase 3
-#
+import time
+import httpx
+import socket
+
+
+def check_one(service):
+    start_timer = time.perf_counter()
+    is_online = False
+    if service["type"] == "http":
+        try:
+            service_status = httpx.get(
+                service["url"], timeout=service["timeout_seconds"]
+            )
+            if 200 <= service_status.status_code < 400:
+                is_online = True
+
+        except httpx.HTTPError as e:
+            print(f"HTTPerror {e}")
+
+    if service["type"] == "tcp":
+        try:
+            tcp_response = socket.create_connection(
+                (service["host"], service["port"]), timeout=service["timeout_seconds"]
+            )
+            if tcp_response is not None:
+                is_online = True
+
+            tcp_response.close()
+
+        except OSError:
+            print("error occured")
+
+    stop_timer = time.perf_counter()
+    response_time = (stop_timer - start_timer) * 1000
+    return {
+        "name": service["name"],
+        "status": is_online,
+        "response_time": str(int(response_time)) + "ms",
+    }
+
+
 # TODO
 #   LAST_SEEN_UP = {}   # name -> time, in memory for now
 #
