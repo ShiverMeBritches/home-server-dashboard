@@ -21,10 +21,10 @@ def get_system_info():
 
 @app.get("/api/services")
 def get_services_status():
+    service_list = []
     for x in config["services"]:
-        service_list = []
         service_list.append(check_one(x))
-        return service_list
+    return service_list
 
 
 if __name__ == "__main__":
