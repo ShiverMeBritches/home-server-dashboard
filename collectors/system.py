@@ -5,7 +5,7 @@ import psutil
 
 os = platform.system().lower()
 
-_last_net = None # for calculating data rate
+_last_net = None  # for calculating data rate
 
 
 def format_bytes(n):
@@ -43,13 +43,15 @@ def collect_system():
     cpu_count = psutil.cpu_count()
 
     # data rate
+    # when I say _last_net in here, I mean the one at the top of the file
+    global _last_net
     current_net = psutil.net_io_counters()
     if _last_net is None:
         data_rate = {"bytes_sent": 0, "bytes_recv": 0}
     else:
         data_rate = {
             "bytes_sent": current_net.bytes_sent - _last_net.bytes_sent,
-            "bytes_recv": current_net.bytes_recv - _last_net.bytes_recv
+            "bytes_recv": current_net.bytes_recv - _last_net.bytes_recv,
         }
     _last_net = current_net
 
