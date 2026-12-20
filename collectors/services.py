@@ -1,9 +1,9 @@
 import socket
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import httpx
-from concurrent.futures import ThreadPoolExecutor
 
 
 def check_one(service):

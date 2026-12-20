@@ -1,16 +1,13 @@
-# Copy this file to config.yaml and fill in your own values.
-# config.yaml is git-ignored so your location and hostnames stay private.
-
 server:
-  host: 0.0.0.0        # 0.0.0.0 = reachable on the LAN; switch to 127.0.0.1 behind a reverse proxy (Phase 6)
+  host: 0.0.0.0 # 0.0.0.0 = reachable on the LAN; switch to 127.0.0.1 behind a reverse proxy (Phase 6)
   port: 8000
-  refresh_seconds: 30  # how often the page asks for fresh data
+  refresh_seconds: 30 # how often the page asks for fresh data
 
 weather:
-  latitude: 0.0        # right-click your location in any map app
+  latitude: 0.0 # right-click your location in any map app
   longitude: 0.0
-  temperature_unit: fahrenheit   # or celsius
-  wind_speed_unit: mph           # or kmh
+  temperature_unit: fahrenheit # or celsius
+  wind_speed_unit: mph # or kmh
   forecast_days: 7
   cache_minutes: 15
 
@@ -18,9 +15,9 @@ services:
   # type: http    -> GET the url, status 200 to 399 counts as up
   # type: tcp     -> open a socket to host:port
   # type: systemd -> `systemctl is-active <unit>`
-  - name: Example web app
+  - name: Plex Media Server
     type: http
-    url: http://192.168.1.10:8080
+    url: http://192.168.1.10:32400/identity
     timeout_seconds: 3
 
   - name: SSH
@@ -29,6 +26,7 @@ services:
     port: 22
     timeout_seconds: 3
 
-  - name: Example unit
+  - name: Docker
     type: systemd
-    unit: ssh.service
+    unit: docker.service
+    timeout_seconds: 3
