@@ -12,26 +12,25 @@ def check_one(service):
     if service["type"] == "http":
         try:
             service_status = httpx.get(
-                service["url"], timeout=service["timeout_seconds"]
+                service["url"], timeout=service.get("timeout_seconds", 3)
             )
             if 200 <= service_status.status_code < 400:
                 is_online = True
 
         except httpx.HTTPError as e:
-            print(f"HTTPerror {e}")
+            print(f"{service["name"]} HTTPerror {e}")
 
     if service["type"] == "tcp":
         try:
             tcp_response = socket.create_connection(
-                (service["host"], service["port"]), timeout=service["timeout_seconds"]
+                (service["host"], service["port"]), timeout=service.get("timeout_seconds", 3)
             )
-            if tcp_response is not None:
-                is_online = True
-
+            # dont need to check, if connection fails jump to except
+            is_online = True
             tcp_response.close()
 
-        except OSError:
-            print("error occured")
+        except OSError as e:
+            print(f"{service["name"]} error occured: {e}")
 
     if service["type"] == "systemd":
         try:
@@ -45,17 +44,17 @@ def check_one(service):
             if system_response.stdout.strip() == "active":
                 is_online = True
 
-        except subprocess.TimeoutExpired:
-            print("Timeout expired error")
-        except FileNotFoundError:
-            print("file not found")
+        except subprocess.TimeoutExpired as e:
+            print(f"{service["name"]} timeout: {e}")
+        except FileNotFoundError as e:
+            print(f"{service["name"]} file not found: {e}")
 
     stop_timer = time.perf_counter()
     response_time = (stop_timer - start_timer) * 1000
     return {
         "name": service["name"],
         "status": is_online,
-        "response_time": str(int(response_time)) + "ms",
+        "response_ms": int(response_time),
     }
 
 

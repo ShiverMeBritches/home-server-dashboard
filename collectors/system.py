@@ -12,7 +12,7 @@ _last_net = None  # for calculating data rate
 def format_bytes(n):
     """Convert a number of bytes into a human-readable string."""
     if n < 1024:
-        return f"{n:.4f} B"
+        return f"{n:.0f} B"
     elif n < 1024**2:
         return f"{n / 1024:.2f} KB"
     elif n < 1024**3:

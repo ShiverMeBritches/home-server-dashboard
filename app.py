@@ -3,6 +3,7 @@ from fastapi import FastAPI
 
 from collectors.services import check_all
 from collectors.system import collect_system
+from collectors.weather import check_weather
 
 with open("config.yaml", "r", encoding="utf-8") as f:
     config = yaml.safe_load(f)
@@ -22,6 +23,11 @@ def get_system_info():
 @app.get("/api/services")
 def get_services_status():
     return check_all(config["services"])
+
+
+@app.get("/api/weather")
+def get_weather():
+    return check_weather(config["weather"])
 
 
 if __name__ == "__main__":
