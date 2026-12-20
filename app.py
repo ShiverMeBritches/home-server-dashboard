@@ -1,7 +1,7 @@
 import yaml
 from fastapi import FastAPI
 
-from collectors.services import check_one
+from collectors.services import check_all
 from collectors.system import collect_system
 
 with open("config.yaml", "r", encoding="utf-8") as f:
@@ -21,10 +21,7 @@ def get_system_info():
 
 @app.get("/api/services")
 def get_services_status():
-    service_list = []
-    for x in config["services"]:
-        service_list.append(check_one(x))
-    return service_list
+    return check_all(config["services"])
 
 
 if __name__ == "__main__":
@@ -32,10 +29,6 @@ if __name__ == "__main__":
 
     uvicorn.run(app, host=config["server"]["host"], port=config["server"]["port"])
 
-#
-# TODO Phase 3
-#   route GET /api/services -> return check_all(settings.services)
-#
 # TODO Phase 4
 #   route GET /api/weather  -> return get_weather(settings.weather)
 #

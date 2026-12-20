@@ -1,6 +1,8 @@
-import time
-import httpx
 import socket
+import subprocess
+import time
+
+import httpx
 
 
 def check_one(service):
@@ -30,6 +32,23 @@ def check_one(service):
         except OSError:
             print("error occured")
 
+    if service["type"] == "systemd":
+        try:
+            system_response = subprocess.run(
+                ["systemctl", "is-active", service["unit"]],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=service["timeout_seconds"],
+            )
+            if system_response.stdout.strip() == "active":
+                is_online = True
+
+        except subprocess.TimeoutExpired:
+            print("Timeout expired error")
+        except FileNotFoundError:
+            print("file not found")
+
     stop_timer = time.perf_counter()
     response_time = (stop_timer - start_timer) * 1000
     return {
@@ -37,6 +56,13 @@ def check_one(service):
         "status": is_online,
         "response_time": str(int(response_time)) + "ms",
     }
+
+
+def check_all(services: list):
+    services_holder = []
+    for service in services:
+        services_holder.append(check_one(service))
+    return services_holder
 
 
 # TODO
