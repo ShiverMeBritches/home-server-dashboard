@@ -1,5 +1,7 @@
 import yaml
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from collectors.services import check_all
 from collectors.system import collect_system
@@ -8,6 +10,12 @@ from collectors.weather import check_weather
 with open("config.yaml", "r", encoding="utf-8") as f:
     config = yaml.safe_load(f)
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+@app.get("/")
+def get_index():
+    return FileResponse("templates/index.html")
 
 
 @app.get("/api/health")
@@ -35,9 +43,6 @@ if __name__ == "__main__":
 
     uvicorn.run(app, host=config["server"]["host"], port=config["server"]["port"])
 
-# TODO Phase 4
-#   route GET /api/weather  -> return get_weather(settings.weather)
-#
 # TODO Phase 5
 #   route GET /             -> render templates/index.html
 #   serve /static           -> static/ folder

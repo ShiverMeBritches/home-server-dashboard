@@ -1,10 +1,17 @@
-// static/app.js: Phase 5
-//
-// TODO
-//   function refresh():
-//       fetch /api/system, /api/services, /api/weather (all at once)
-//       for each response: update its card using textContent (never innerHTML with data)
-//       if a fetch fails: mark that card as stale, keep the old values
-//       update the "last updated" time
-//
-//   call refresh() once on load, then every refresh_seconds with setInterval
+async function refresh() {
+  const response = await fetch("/api/system");
+  const data = await response.json();
+
+  document.getElementById("boot_time").textContent = new Date(
+    data.boot_time * 1000,
+  ).toLocaleString();
+  document.getElementById("uptime").textContent = data.uptime;
+  document.getElementById("cpu_cores").textContent = data.cpu.count;
+  document.getElementById("cpu").textContent = data.cpu.percent + "%";
+  document.getElementById("mem_total").textContent = data.memory.total;
+  document.getElementById("mem_used").textContent = data.memory.percent + "%";
+  document.getElementById("cpu_temp").textContent = data.cpu.temp;
+}
+
+refresh();
+setInterval(refresh, 5000);

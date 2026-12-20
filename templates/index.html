@@ -1,11 +1,20 @@
-<!--
-  templates/index.html: Phase 5
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Monitor</title>
+  </head>
+  <body>
+    <h1>System Monitor</h1>
+    <p>Boot time: <span id="boot_time">--</span></p>
+    <p>Uptime: <span id="uptime">--</span></p>
+    <p>CPU cores: <span id="cpu_cores">--</span></p>
+    <p>CPU: <span id="cpu">--</span></p>
+    <p>Temp: <span id="cpu_temp">--</span></p>
+    <p>Memory total: <span id="mem_total">--</span></p>
+    <p>Memory used: <span id="mem_used">--</span></p>
 
-  TODO
-    header: title + "last updated" time
-    grid of cards:
-      System card    -> uptime, CPU, memory, disks, network, temperature
-      Services card  -> one pill per service, green/red (amber for slow?)
-      Weather card   -> current conditions + 7-day forecast row
-    link static/style.css, load static/app.js
--->
+    <script src="/static/app.js"></script>
+  </body>
+</html>
