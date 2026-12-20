@@ -10,7 +10,7 @@ async function refresh() {
   document.getElementById("cpu").textContent = data.cpu.percent + "%";
   document.getElementById("mem_total").textContent = data.memory.total;
   document.getElementById("mem_used").textContent = data.memory.percent + "%";
-  document.getElementById("cpu_temp").textContent = data.cpu.temp;
+  document.getElementById("cpu_temp").textContent = data.cpu_temp;
 }
 
 refresh();
