@@ -3,6 +3,7 @@ import subprocess
 import time
 
 import httpx
+from concurrent.futures import ThreadPoolExecutor
 
 
 def check_one(service):
@@ -59,10 +60,10 @@ def check_one(service):
 
 
 def check_all(services: list):
-    services_holder = []
-    for service in services:
-        services_holder.append(check_one(service))
-    return services_holder
+
+    with ThreadPoolExecutor() as pool:
+        return_check = list(pool.map(check_one, services))
+    return return_check
 
 
 # TODO
