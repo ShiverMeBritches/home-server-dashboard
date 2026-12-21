@@ -13,15 +13,24 @@ async function refresh() {
   document.getElementById("cpu_temp").textContent =
     data.cpu_temp === null ? "n/a" : data.cpu_temp + "°C";
 
-    const list = document.getElementById("disks");
-    list.textContent = ""; // clear the old ones first!
+  document.getElementById("net_down").textContent = data.network.recv_per_sec;
+  document.getElementById("net_up").textContent = data.network.sent_per_sec;
+  const list = document.getElementById("disks");
+  list.textContent = ""; // clear the old ones first!
 
-    for (const disk of data.disks) {
-      const item = document.createElement("li");
-      item.textContent = disk.mount + disk.used + disk.total +  disk.percent; // e.g. "/mnt/plexmedia: 1.2 TB / 1.8 TB (63.4%)"
-      list.appendChild(item);
-    }
-    
+  for (const disk of data.disks) {
+    const item = document.createElement("li");
+    item.textContent =
+      disk.mount +
+      " (" +
+      disk.used +
+      "/" +
+      disk.total +
+      ") " +
+      disk.percent +
+      "%"; // e.g. "/mnt/plexmedia: 1.2 TB / 1.8 TB (63.4%)"
+    list.appendChild(item);
+  }
 }
 
 refresh();
