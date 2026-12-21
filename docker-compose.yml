@@ -1,0 +1,32 @@
+# docker-compose.yml: run the dashboard as a container on the home server
+#
+#   docker compose up -d --build     start (or rebuild after a git pull)
+#   docker compose logs -f           watch its output
+#   docker compose down              stop it
+#
+# A monitoring app is a special case: it needs to see the HOST, not just its
+# own little container. The settings below give it that view, read-only.
+
+services:
+  dashboard:
+    build: .
+    container_name: home-dashboard
+    restart: unless-stopped # start again after a crash or a reboot
+
+    # Use the server's network directly (like your Plex container does):
+    # - network stats count the server's real traffic
+    # - 127.0.0.1 in your service checks means the server, not the container
+    # - the port comes from config.yaml (server.port), no "ports:" mapping needed
+    network_mode: host
+
+    # See the server's processes, so load and CPU numbers are the host's
+    pid: host
+
+    volumes:
+      # Your settings, read-only (:ro). Edit config.yaml on the server, then
+      # `docker compose restart` to pick up changes.
+      - ./config.yaml:/app/config.yaml:ro
+
+      # The server's whole filesystem, read-only, so disk usage can be measured.
+      # List the disks you want under "disks:" in config.yaml, using /hostfs paths.
+      - /:/hostfs:ro

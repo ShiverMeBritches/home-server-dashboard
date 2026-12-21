@@ -30,3 +30,12 @@ services:
     type: systemd
     unit: docker.service
     timeout_seconds: 3
+
+# Optional: which disks to show. Leave this out to show every real disk.
+# Needed when running in Docker (docker-compose.yml mounts the server's
+# filesystem at /hostfs), because the container can't see the disks directly.
+# disks:
+#   - name: /
+#     path: /hostfs
+#   - name: /mnt/plexmedia
+#     path: /hostfs/mnt/plexmedia

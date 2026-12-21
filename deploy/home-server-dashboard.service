@@ -1,0 +1,36 @@
+# deploy/home-server-dashboard.service: run the dashboard with systemd
+#
+# systemd is what Linux uses to start services at boot (it's what runs SSH,
+# Docker, etc.). This file tells it how to run the dashboard.
+#
+# Before installing, replace the two placeholders below:
+#   YOUR_USER  -> your username on the server (run `whoami`)
+#   /home/YOUR_USER/home-server-dashboard -> where you cloned the repo (run `pwd` inside it)
+#
+# Install:
+#   sudo cp deploy/home-server-dashboard.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now home-server-dashboard
+
+[Unit]
+Description=Home server dashboard
+# Wait until the network is up, so the weather and service checks work
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+# Run as your normal user, not root
+User=YOUR_USER
+# The folder app.py lives in (it opens config.yaml and templates/ from here)
+WorkingDirectory=/home/YOUR_USER/home-server-dashboard
+# Use the venv's Python, so all your pip packages are there
+ExecStart=/home/YOUR_USER/home-server-dashboard/.venv/bin/python app.py
+# If it crashes, wait 5 seconds and start it again
+Restart=on-failure
+RestartSec=5
+# Print output straight away, so `journalctl` shows it live
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+# Start at boot, as part of normal multi-user startup
+WantedBy=multi-user.target

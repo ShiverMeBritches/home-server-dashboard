@@ -1,0 +1,10 @@
+# Files Docker should never copy into the image
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.vscode
+config.yaml
+tests

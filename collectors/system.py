@@ -31,7 +31,7 @@ def format_uptime(secs):
     return f"{days}d {hours}h {minutes}m"
 
 
-def collect_system():
+def collect_system(disk_config=None):
     # uptime
     boot_time = psutil.boot_time()
     now = time.time()
@@ -76,13 +76,21 @@ def collect_system():
     virtual_mem = psutil.virtual_memory()
 
     # disks
+    # Which disks to show: the list from config.yaml if there is one
+    # (needed in Docker, where the host's disks are mounted under /hostfs),
+    # otherwise every real partition psutil can find.
+    if disk_config:
+        disk_list = [(d["name"], d["path"]) for d in disk_config]
+    else:
+        disk_list = [(p.mountpoint, p.mountpoint) for p in psutil.disk_partitions()]
+
     # One dict per disk, so each disk's info stays together.
     disks = []
-    for partition in psutil.disk_partitions():
-        usage = psutil.disk_usage(partition.mountpoint)
+    for name, path in disk_list:
+        usage = psutil.disk_usage(path)
         disks.append(
             {
-                "mount": partition.mountpoint,
+                "mount": name,
                 "used": format_bytes(usage.used),
                 "total": format_bytes(usage.total),
                 "percent": usage.percent,  # keep as a number for the frontend

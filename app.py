@@ -25,7 +25,8 @@ async def health_check():
 
 @app.get("/api/system")
 def get_system_info():
-    return collect_system()
+    # config.get returns None if there's no "disks" section, so this is optional
+    return collect_system(config.get("disks"))
 
 
 @app.get("/api/services")
