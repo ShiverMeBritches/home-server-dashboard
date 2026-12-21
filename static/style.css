@@ -9,6 +9,7 @@
   --text: #e6e8ec;      /* main text */
   --muted: #8b919c;     /* labels, less important text */
   --green: #3fb950;
+  --blue: #338ced;
   --red: #f85149;
   color-scheme: dark;   /* tells the browser to draw scrollbars etc. dark too */
 }
@@ -31,7 +32,7 @@ h1 {
 /* Cards side by side: as many 300px+ columns as fit, 1 column on a phone */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 16px;
   align-items: start; /* cards only as tall as their content */
 }
@@ -55,17 +56,81 @@ h1 {
   color: var(--muted);
 }
 
-/* One stat row: label on the left, value pushed to the right */
+/* One stat row: label ........ value
+   The label grows to fill the row, and its ::after draws the dotted line */
 .stat {
   display: flex;
-  justify-content: space-between;
+  align-items: baseline;
   margin: 0;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 5px 0;
 }
 
 .label {
+  flex: 1; /* take up all the spare room */
+  display: flex;
+  align-items: baseline;
   color: var(--muted);
+}
+
+.label::after {
+  content: "";
+  flex: 1; /* the dots stretch between label and value */
+  margin: 0 8px;
+  border-bottom: 2px dotted var(--border);
+  transform: translateY(-4px); /* sit the dots mid-text, not on the floor */
+}
+
+/* Reusable small/grey text */
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+/* ---------- Disks ---------- */
+
+.disks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.disk {
+  padding: 8px 0;
+}
+
+.disk-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Long paths like /mnt/plexmedia get "..." instead of pushing the % off */
+.disk-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+/* Usage bar: a grey track with a colored fill (width set in app.js) */
+.bar {
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--blue);
+}
+
+.bar-fill.full {
+  background: var(--red); /* 90%+ full */
 }
 
 /* Lists without bullet points */
@@ -109,10 +174,64 @@ h1 {
   background: var(--red);
 }
 
-/* Current weather a bit bigger */
+/* ---------- Weather ---------- */
+
+/* Right now: big icon and temperature in a row */
 .weather-now {
-  font-size: 1.2rem;
-  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.weather-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.weather-temp {
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Forecast: each day is a row with 5 columns, lined up like a table:
+   day | icon | low | range bar | high
+   (hover the icon to see the condition name) */
+.forecast {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 2.8rem 1.8rem 2.2rem 1fr 2.2rem;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border);
+}
+
+.day strong,
+.day .muted {
+  text-align: right;
+}
+
+/* Temperature range bar: grey track, colored piece from low to high */
+.range {
+  position: relative;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border);
+}
+
+.range-fill {
+  position: absolute; /* placed with left/width from app.js */
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--blue), #e76624); /* cool -> warm */
 }
 
 /* ---------- Graphs ---------- */
@@ -133,7 +252,7 @@ h1 {
 /* The two charts side by side, stacking on narrow screens */
 .charts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -141,4 +260,36 @@ h1 {
 .chart-box {
   position: relative;
   height: 220px;
+}
+
+/* ---------- Phones ----------
+   Everything inside this block only applies when the screen is
+   600px wide or less. The cards already stack into one column. */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px 16px;
+  }
+
+  /* slightly bigger rows: easier to read and tap on a phone */
+  .stat,
+  .plain-list li {
+    padding: 7px 0;
+  }
+
+  .chart-box {
+    height: 180px;
+  }
 }

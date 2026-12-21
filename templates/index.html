@@ -28,7 +28,7 @@
         <p class="stat"><span class="label">Network up</span> <span id="net_up">--</span></p>
 
         <h3>Disks</h3>
-        <ul id="disks" class="plain-list"></ul>
+        <ul id="disks" class="disks"></ul>
       </section>
 
       <!-- Services card -->
@@ -40,8 +40,17 @@
       <!-- Weather card -->
       <section class="card">
         <h2>Weather</h2>
-        <p id="weather_now" class="weather-now">--</p>
-        <ul id="forecast" class="plain-list"></ul>
+        <!-- Right now: big icon + temperature, condition and wind beside it -->
+        <div class="weather-now">
+          <span id="weather_icon" class="weather-icon"></span>
+          <span id="weather_temp" class="weather-temp">--</span>
+          <div>
+            <div id="weather_label">--</div>
+            <div id="weather_wind" class="muted"></div>
+          </div>
+        </div>
+        <!-- 7-day forecast, one row per day (built in app.js) -->
+        <ul id="forecast" class="forecast"></ul>
       </section>
       <!-- Graphs card: spans the full width of the grid -->
       <section class="card wide">

@@ -1,3 +1,25 @@
+// Small helper: make an element with a class and some text in one line.
+// make("span", "muted", "hi") is the same as createElement + className + textContent
+function make(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+// Weather code (WMO number from Open-Meteo) -> an emoji icon
+function weatherIcon(code) {
+  if (code === 0) return "☀️";
+  if (code <= 2) return "🌤️";
+  if (code === 3) return "☁️";
+  if (code <= 48) return "🌫️"; // 45, 48 fog
+  if (code <= 67) return "🌧️"; // drizzle and rain
+  if (code <= 77) return "❄️"; // snow
+  if (code <= 82) return "🌦️"; // rain showers
+  if (code <= 86) return "🌨️"; // snow showers
+  return "⛈️"; // 95+ thunderstorms
+}
+
 async function refresh() {
   // system
   const system_response = await fetch("/api/system");
@@ -24,16 +46,22 @@ async function refresh() {
   list.textContent = ""; // clear the old ones first!
 
   for (const disk of system_data.disks) {
-    const item = document.createElement("li");
-    item.textContent =
-      disk.mount +
-      " (" +
-      disk.used +
-      "/" +
-      disk.total +
-      ") " +
-      disk.percent +
-      "%"; // e.g. "/mnt/plexmedia: 1.2 TB / 1.8 TB (63.4%)"
+    // Each disk: name ... bold percent, then "used / total", then a usage bar
+    const item = make("li", "disk");
+
+    const top = make("div", "disk-top");
+    top.appendChild(make("span", "disk-name", disk.mount));
+    top.appendChild(make("strong", "", disk.percent + "%"));
+    item.appendChild(top);
+
+    item.appendChild(make("div", "muted small", disk.used + " / " + disk.total));
+
+    const bar = make("div", "bar");
+    const fill = make("div", disk.percent >= 90 ? "bar-fill full" : "bar-fill");
+    fill.style.width = disk.percent + "%"; // the bar is as wide as the percent
+    bar.appendChild(fill);
+    item.appendChild(bar);
+
     list.appendChild(item);
   }
 
@@ -60,19 +88,43 @@ async function refresh() {
   // weather_data is null if Open-Meteo failed and there's no cached copy yet
   if (weather_data !== null) {
     const now = weather_data.current;
-    document.getElementById("weather_now").textContent =
-      now.temp + "°F, " + now.label + ", wind " + now.wind + " mph";
+    document.getElementById("weather_icon").textContent = weatherIcon(now.weather_code);
+    document.getElementById("weather_temp").textContent = Math.round(now.temp) + "°";
+    document.getElementById("weather_label").textContent = now.label;
+    document.getElementById("weather_wind").textContent = "Wind " + Math.round(now.wind) + " mph";
 
     const forecast_list = document.getElementById("forecast");
     forecast_list.textContent = ""; // clear the old ones first
 
+    // The coldest low and warmest high of the week, so every day's bar
+    // is drawn on the same scale. Math.min(...list) is like Python's min(list)
+    const week_low = Math.min(...weather_data.forecast.map((d) => d.low));
+    const week_high = Math.max(...weather_data.forecast.map((d) => d.high));
+    const week_span = week_high - week_low || 1; // || 1 avoids dividing by zero
+
     for (const day of weather_data.forecast) {
-      const item = document.createElement("li");
       // "2026-12-20" -> "Sun"  (the "T00:00" stops it shifting a day by time zone)
       const day_name = new Date(day.date + "T00:00").toLocaleDateString(undefined, {
         weekday: "short",
       });
-      item.textContent = day_name + ": " + day.high + "° / " + day.low + "°, " + day.label;
+
+      // One row: day | icon | low | range bar | high
+      const item = make("li", "day");
+      item.appendChild(make("span", "day-name", day_name));
+      const icon = make("span", "day-icon", weatherIcon(day.weather_code));
+      icon.title = day.label; // hover the icon to see "Overcast" etc.
+      item.appendChild(icon);
+      item.appendChild(make("span", "muted", Math.round(day.low) + "°"));
+
+      // The bar shows where this day's low..high sits within the whole week
+      const bar = make("div", "range");
+      const fill = make("div", "range-fill");
+      fill.style.left = ((day.low - week_low) / week_span) * 100 + "%";
+      fill.style.width = ((day.high - day.low) / week_span) * 100 + "%";
+      bar.appendChild(fill);
+      item.appendChild(bar);
+
+      item.appendChild(make("strong", "", Math.round(day.high) + "°"));
       forecast_list.appendChild(item);
     }
   }
