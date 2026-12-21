@@ -1,24 +1,25 @@
 async function refresh() {
-  const response = await fetch("/api/system");
-  const data = await response.json();
+  // system
+  const system_response = await fetch("/api/system");
+  const system_data = await system_response.json();
 
   document.getElementById("boot_time").textContent = new Date(
-    data.boot_time * 1000,
+    system_data.boot_time * 1000,
   ).toLocaleString();
-  document.getElementById("uptime").textContent = data.uptime;
-  document.getElementById("cpu_cores").textContent = data.cpu.count;
-  document.getElementById("cpu").textContent = data.cpu.percent + "%";
-  document.getElementById("mem_total").textContent = data.memory.total;
-  document.getElementById("mem_used").textContent = data.memory.percent + "%";
+  document.getElementById("uptime").textContent = system_data.uptime;
+  document.getElementById("cpu_cores").textContent = system_data.cpu.count;
+  document.getElementById("cpu").textContent = system_data.cpu.percent + "%";
+  document.getElementById("mem_total").textContent = system_data.memory.total;
+  document.getElementById("mem_used").textContent = system_data.memory.percent + "%";
   document.getElementById("cpu_temp").textContent =
-    data.cpu_temp === null ? "n/a" : data.cpu_temp + "°C";
+    system_data.cpu_temp === null ? "n/a" : system_data.cpu_temp + "°C";
 
-  document.getElementById("net_down").textContent = data.network.recv_per_sec;
-  document.getElementById("net_up").textContent = data.network.sent_per_sec;
+  document.getElementById("net_down").textContent = system_data.network.recv_per_sec;
+  document.getElementById("net_up").textContent = system_data.network.sent_per_sec;
   const list = document.getElementById("disks");
   list.textContent = ""; // clear the old ones first!
 
-  for (const disk of data.disks) {
+  for (const disk of system_data.disks) {
     const item = document.createElement("li");
     item.textContent =
       disk.mount +
@@ -31,6 +32,13 @@ async function refresh() {
       "%"; // e.g. "/mnt/plexmedia: 1.2 TB / 1.8 TB (63.4%)"
     list.appendChild(item);
   }
+
+  // services
+  const services_response = await fetch("/api/services");
+  const services_data = await services_response.json()
+
+
+
 }
 
 refresh();
