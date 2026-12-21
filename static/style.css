@@ -1,17 +1,116 @@
-.up {
-  color: green;
+/* static/style.css: always-dark dashboard */
+
+/* Colors live in one place as "variables", so they're easy to tweak.
+   :root means "the whole page". Use them with var(--name). */
+:root {
+  --bg: #0f1115;        /* page background */
+  --card: #181b22;      /* card background */
+  --border: #262a33;    /* thin lines */
+  --text: #e6e8ec;      /* main text */
+  --muted: #8b919c;     /* labels, less important text */
+  --green: #3fb950;
+  --red: #f85149;
+  color-scheme: dark;   /* tells the browser to draw scrollbars etc. dark too */
 }
-.down {
-  color: red;
-}
+
+/* Whole page */
 body {
-  background-color: #000000; /* Black background */
-  color: #ffffff; /* White text */
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.4;
 }
-/* static/style.css: Phase 5
- *
- * TODO
- *   card grid: display grid; grid-template-columns repeat(auto-fit, minmax(280px, 1fr))
- *   status pills: green up, red down
- *   dark mode: @media (prefers-color-scheme: dark)
- */
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+}
+
+/* Cards side by side: as many 300px+ columns as fit, 1 column on a phone */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: start; /* cards only as tall as their content */
+}
+
+/* Each card is a rounded box */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.card h3 {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* One stat row: label on the left, value pushed to the right */
+.stat {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.label {
+  color: var(--muted);
+}
+
+/* Lists without bullet points */
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plain-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Service status: a colored dot before the name, plus colored text.
+   ::before adds a little extra element in front of each li */
+.up,
+.down {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.up::before,
+.down::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%; /* square -> circle */
+}
+
+.up::before {
+  background: var(--green);
+}
+
+.down {
+  color: var(--red);
+}
+
+.down::before {
+  background: var(--red);
+}
+
+/* Current weather a bit bigger */
+.weather-now {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}

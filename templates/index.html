@@ -7,21 +7,44 @@
     <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
-    <h1>System Monitor</h1>
-    <p>Boot time: <span id="boot_time">--</span></p>
-    <p>Uptime: <span id="uptime">--</span></p>
-    <p>CPU cores: <span id="cpu_cores">--</span></p>
-    <p>CPU: <span id="cpu">--</span></p>
-    <p>Temp: <span id="cpu_temp">--</span></p>
-    <p>Memory total: <span id="mem_total">--</span></p>
-    <p>Memory used: <span id="mem_used">--</span></p>
-    <p>Network down: <span id="net_down">--</span></p>
-    <p>Network up: <span id="net_up">--</span></p>
-    <p>Disks:</p>
-    <ul id="disks"></ul>
+    <header>
+      <h1>System Monitor</h1>
+    </header>
 
-    <h2>Services</h2>
-    <ul id="services"></ul>
+    <!-- .grid lays the cards out side by side (see style.css) -->
+    <main class="grid">
+      <!-- System card -->
+      <section class="card">
+        <h2>System</h2>
+        <!-- .stat rows: label on the left, value on the right -->
+        <p class="stat"><span class="label">Uptime</span> <span id="uptime">--</span></p>
+        <p class="stat"><span class="label">Boot time</span> <span id="boot_time">--</span></p>
+        <p class="stat"><span class="label">CPU</span> <span id="cpu">--</span></p>
+        <p class="stat"><span class="label">CPU cores</span> <span id="cpu_cores">--</span></p>
+        <p class="stat"><span class="label">Temp</span> <span id="cpu_temp">--</span></p>
+        <p class="stat"><span class="label">Memory used</span> <span id="mem_used">--</span></p>
+        <p class="stat"><span class="label">Memory total</span> <span id="mem_total">--</span></p>
+        <p class="stat"><span class="label">Network down</span> <span id="net_down">--</span></p>
+        <p class="stat"><span class="label">Network up</span> <span id="net_up">--</span></p>
+
+        <h3>Disks</h3>
+        <ul id="disks" class="plain-list"></ul>
+      </section>
+
+      <!-- Services card -->
+      <section class="card">
+        <h2>Services</h2>
+        <ul id="services" class="plain-list"></ul>
+      </section>
+
+      <!-- Weather card -->
+      <section class="card">
+        <h2>Weather</h2>
+        <p id="weather_now" class="weather-now">--</p>
+        <ul id="forecast" class="plain-list"></ul>
+      </section>
+    </main>
+
     <script src="/static/app.js"></script>
   </body>
 </html>

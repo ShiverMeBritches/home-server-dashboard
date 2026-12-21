@@ -49,6 +49,30 @@ async function refresh() {
     services_list.appendChild(item);
   }
 
+  // weather
+  const weather_response = await fetch("/api/weather");
+  const weather_data = await weather_response.json();
+
+  // weather_data is null if Open-Meteo failed and there's no cached copy yet
+  if (weather_data !== null) {
+    const now = weather_data.current;
+    document.getElementById("weather_now").textContent =
+      now.temp + "°F, " + now.label + ", wind " + now.wind + " mph";
+
+    const forecast_list = document.getElementById("forecast");
+    forecast_list.textContent = ""; // clear the old ones first
+
+    for (const day of weather_data.forecast) {
+      const item = document.createElement("li");
+      // "2026-12-20" -> "Sun"  (the "T00:00" stops it shifting a day by time zone)
+      const day_name = new Date(day.date + "T00:00").toLocaleDateString(undefined, {
+        weekday: "short",
+      });
+      item.textContent = day_name + ": " + day.high + "° / " + day.low + "°, " + day.label;
+      forecast_list.appendChild(item);
+    }
+  }
+
 }
 
 refresh();
