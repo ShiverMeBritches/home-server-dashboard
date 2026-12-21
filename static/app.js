@@ -35,9 +35,19 @@ async function refresh() {
 
   // services
   const services_response = await fetch("/api/services");
-  const services_data = await services_response.json()
+  const services_data = await services_response.json();
 
+  const services_list = document.getElementById("services");
+  services_list.textContent = ""; // clear the old ones first
 
+  // services_data is already the list, so loop over it directly
+  for (const service of services_data) {
+    const item = document.createElement("li");
+    item.textContent = service.name + " (" + service.response_ms + " ms)";
+    // "up" or "down" class -> green or red from style.css
+    item.className = service.status ? "up" : "down";
+    services_list.appendChild(item);
+  }
 
 }
 
