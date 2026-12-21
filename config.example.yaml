@@ -39,3 +39,16 @@ services:
 #     path: /hostfs
 #   - name: /mnt/plexmedia
 #     path: /hostfs/mnt/plexmedia
+
+# Phase 7: media card. API keys live here because config.yaml is git-ignored.
+# media:
+#   cache_minutes: 5
+#   radarr:
+#     url: http://127.0.0.1:7878
+#     api_key: paste-from-radarr-settings-general
+#   sonarr:
+#     url: http://127.0.0.1:8989
+#     api_key: paste-from-sonarr-settings-general
+#   plex:
+#     url: http://127.0.0.1:32400
+#     token: your-plex-token

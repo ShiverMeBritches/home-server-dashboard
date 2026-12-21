@@ -133,3 +133,9 @@ async function refresh() {
 
 refresh();
 setInterval(refresh, 5000);
+
+// TODO Phase 7: Media card
+//   fetch /api/media in refresh(), like weather
+//   show library counts (movies, shows, episodes)
+//   list the last few downloads and anything downloading now (with a progress bar, like disks)
+//   show what's playing in Plex right now, and the last thing watched

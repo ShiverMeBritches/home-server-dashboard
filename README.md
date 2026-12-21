@@ -29,7 +29,8 @@ home-server-dashboard/
 ├── collectors/
 │   ├── system.py           # Phase 2: psutil stats
 │   ├── services.py         # Phase 3: http / tcp / systemd checks
-│   └── weather.py          # Phase 4: Open-Meteo call + cache
+│   ├── weather.py          # Phase 4: Open-Meteo call + cache
+│   └── media.py            # Phase 7: Radarr, Sonarr and Plex APIs
 ├── templates/index.html    # Phase 5: page layout
 ├── static/
 │   ├── app.js              # Phase 5: fetch + redraw on a timer
@@ -69,6 +70,7 @@ Tick these off as each phase's "done when" check passes, and commit at the end o
 - [ ] **Phase 4: Weather**: two calls to `/api/weather` in a row make only one request to Open-Meteo
 - [ ] **Phase 5: Frontend**: a stopped service turns red on the open page within 30 s, with no reload
 - [ ] **Phase 6: Deploy**: after a reboot the dashboard loads at its proxy address with nothing started by hand
+- [ ] **Phase 7: Media**: the Media card shows library counts, recent downloads and what Plex is playing, and stopping Sonarr hides only its part
 
 ### Stretch goals
 

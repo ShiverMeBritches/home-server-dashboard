@@ -47,3 +47,6 @@ if __name__ == "__main__":
 # TODO Phase 5
 #   route GET /             -> render templates/index.html
 #   serve /static           -> static/ folder
+#
+# TODO Phase 7
+#   route GET /api/media    -> return get_media(config["media"])
