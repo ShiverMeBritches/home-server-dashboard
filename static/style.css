@@ -4,7 +4,10 @@
 .down {
   color: red;
 }
-
+body {
+  background-color: #000000; /* Black background */
+  color: #ffffff; /* White text */
+}
 /* static/style.css: Phase 5
  *
  * TODO
