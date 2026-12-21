@@ -49,7 +49,12 @@ def collect_system():
     current_net = psutil.net_io_counters()
     if _last_net is None:
         # First request: nothing to compare to yet, so "don't know"
-        data_rate = {"sent_per_sec": None, "recv_per_sec": None}
+        data_rate = {
+            "sent_per_sec": None,
+            "recv_per_sec": None,
+            "sent_bps": None,
+            "recv_bps": None,
+        }
     else:
         # Unpack the (counters, time) pair we saved last time
         last_counters, last_time = _last_net
@@ -60,6 +65,9 @@ def collect_system():
         data_rate = {
             "sent_per_sec": format_bytes(sent_rate) + "/s",
             "recv_per_sec": format_bytes(recv_rate) + "/s",
+            # the same rates as plain numbers (bytes per second) for the graphs
+            "sent_bps": round(sent_rate),
+            "recv_bps": round(recv_rate),
         }
     # Save this reading (and when we took it) for next time
     _last_net = (current_net, now)

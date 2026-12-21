@@ -114,3 +114,31 @@ h1 {
   font-size: 1.2rem;
   margin: 0 0 12px;
 }
+
+/* ---------- Graphs ---------- */
+
+/* A card that stretches across every column of the grid */
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* Small grey note next to a heading */
+.hint {
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+/* The two charts side by side, stacking on narrow screens */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Chart.js fills whatever box it sits in, so the box sets the height */
+.chart-box {
+  position: relative;
+  height: 220px;
+}

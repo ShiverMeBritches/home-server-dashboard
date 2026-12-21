@@ -16,6 +16,10 @@ async function refresh() {
 
   document.getElementById("net_down").textContent = system_data.network.recv_per_sec;
   document.getElementById("net_up").textContent = system_data.network.sent_per_sec;
+
+  // add this reading to the graphs (see charts.js)
+  addChartPoint(system_data);
+
   const list = document.getElementById("disks");
   list.textContent = ""; // clear the old ones first!
 

@@ -43,8 +43,25 @@
         <p id="weather_now" class="weather-now">--</p>
         <ul id="forecast" class="plain-list"></ul>
       </section>
+      <!-- Graphs card: spans the full width of the grid -->
+      <section class="card wide">
+        <h2>History <span class="hint">last 5 minutes</span></h2>
+        <div class="charts">
+          <div>
+            <h3>CPU &amp; memory</h3>
+            <div class="chart-box"><canvas id="usage_chart"></canvas></div>
+          </div>
+          <div>
+            <h3>Network</h3>
+            <div class="chart-box"><canvas id="network_chart"></canvas></div>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <!-- Chart.js library, then our chart setup, then the main refresh loop -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="/static/charts.js"></script>
     <script src="/static/app.js"></script>
   </body>
 </html>
