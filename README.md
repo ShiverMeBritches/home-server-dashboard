@@ -65,10 +65,10 @@ Running the app depends on the framework you pick in Phase 1 (see `requirements.
 Tick these off as each phase's "done when" check passes, and commit at the end of every phase.
 
 - [✓] **Phase 1: Setup**: `/api/health` returns `{"status": "ok"}` from another device on the LAN
-- [ ] **Phase 2: System stats**: `/api/system` returns sensible numbers, and the network rate moves during a big download
-- [ ] **Phase 3: Service checks**: stopping a service flips it to down on the next request, without the request hanging
-- [ ] **Phase 4: Weather**: two calls to `/api/weather` in a row make only one request to Open-Meteo
-- [ ] **Phase 5: Frontend**: a stopped service turns red on the open page within 30 s, with no reload
+- [✓] **Phase 2: System stats**: `/api/system` returns sensible numbers, and the network rate moves during a big download
+- [✓] **Phase 3: Service checks**: stopping a service flips it to down on the next request, without the request hanging
+- [✓] **Phase 4: Weather**: two calls to `/api/weather` in a row make only one request to Open-Meteo
+- [✓] **Phase 5: Frontend**: a stopped service turns red on the open page within 30 s, with no reload
 - [ ] **Phase 6: Deploy**: after a reboot the dashboard loads at its proxy address with nothing started by hand
 - [ ] **Phase 7: Media**: the Media card shows library counts, recent downloads and what Plex is playing, and stopping Sonarr hides only its part
 
